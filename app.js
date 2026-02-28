@@ -6,6 +6,7 @@ var logger = require('morgan');
 
 var indexRouter = require('./routes/index');
 var weatherRouter = require('./routes/weather');
+var resumeRouter = require('./routes/resume');
 
 var app = express();
 
@@ -21,6 +22,7 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
 app.use('/weather', weatherRouter);
+app.use('/resume', resumeRouter);
 
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
